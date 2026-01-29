@@ -1,0 +1,6 @@
+{
+  "playwright.testDir": "tests",
+  "playwright.showTrace": false,
+  "playwright.reuseBrowser": false,
+  "playwright.env": {"ENV": "staging"}
+}
