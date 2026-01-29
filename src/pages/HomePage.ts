@@ -6,6 +6,7 @@ export class HomePage {
 
   async verifyLoaded() {
     // Wait until the BMS card is visible
+    // Assertion: BMS card visible after login
     await expect(
       this.page.getByText(HomeLocators.bmsCardText)
     ).toBeVisible({ timeout: 20000 });

@@ -1,0 +1,14 @@
+{
+  "qa": {
+    "email": "lindawilliams@enliteresearch.com",
+    "password": "Linda@123"
+  },
+  "staging": {
+    "email": "bijumon.mullankandy@nucleusofficeparks.com",
+    "password": "Bijumon@123"
+  },
+  "prod": {
+    "email": "shivakumarl@mmoser.com",
+    "password": ""
+  }
+}

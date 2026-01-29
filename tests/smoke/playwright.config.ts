@@ -43,9 +43,9 @@ export default defineConfig({
     headless: false,                     // Visible browser for local debugging
     viewport: { width: 1440, height: 900 },
     ignoreHTTPSErrors: true,
-    screenshot: 'only-on-failure',
+    screenshot: 'on',
     video: 'retain-on-failure',
-    trace: 'on-first-retry',
+    trace: 'on',
     actionTimeout: 15 * 1000,
     navigationTimeout: 30 * 1000
   },

@@ -1,4 +1,4 @@
-import { Page } from '@playwright/test';
+import { Page, expect } from '@playwright/test';
 import { LoginLocators } from '../locators/login.locators';
 import { getLoginUrl } from '../utils/env';
 
@@ -7,6 +7,11 @@ export class LoginPage {
 
   async open() {
     await this.page.goto(getLoginUrl(), { waitUntil: 'networkidle' });
+
+// Assertion: Email field should be visible
+  await expect(
+      this.page.getByRole('textbox', { name: LoginLocators.emailLabel })
+    ).toBeVisible();
   }
 
   async login(email: string, password: string) {
@@ -27,6 +32,9 @@ export class LoginPage {
 
     await passwordField.waitFor({ state: 'visible' });
     await passwordField.fill(password);
+
+    // Assertion: Button must be enabled before click
+    await expect(loginBtn).toBeEnabled();
 
     await loginBtn.click();
   }
