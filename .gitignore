@@ -1,0 +1,25 @@
+# ----------------------------
+# Node dependencies
+# ----------------------------
+node_modules/
+
+# ----------------------------
+# Playwright outputs
+# ----------------------------
+test-results/
+playwright-report/
+reports/
+
+# Local reports folder (your current one)
+tests/smoke/reports/
+
+# ----------------------------
+# Environment secrets
+# ----------------------------
+.env
+
+# ----------------------------
+# OS generated junk files
+# ----------------------------
+.DS_Store
+Thumbs.db
