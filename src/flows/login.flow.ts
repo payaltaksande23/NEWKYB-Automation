@@ -1,11 +1,14 @@
 import { Page } from '@playwright/test';
 import { LoginPage } from '../pages/LoginPage';
-import { HomePage } from '../pages/HomePage';
+import { OneloginPage } from '../pages/Onelogin.Page';
 import { getCredentials } from '../utils/testData';
+import { timeLog } from 'node:console';
+import { setTimeout } from 'node:timers/promises';
+import { TIMEOUT } from 'node:dns';
 
 export async function loginAndLandOnHome(page: Page) {
   const loginPage = new LoginPage(page);
-  const homePage = new HomePage(page);
+  const oneloginPage = new OneloginPage(page);
 
   await loginPage.open();
 
@@ -16,7 +19,7 @@ export async function loginAndLandOnHome(page: Page) {
     await loginPage.login(creds.email, creds.password);
 
     // Assert Home page is loaded after login
-    await homePage.verifyLoaded();
+    await oneloginPage.verifyLoaded();
   } 
   
   catch (error) {
@@ -30,5 +33,7 @@ export async function loginAndLandOnHome(page: Page) {
   }
 
   // Continue post-login flow
-  await homePage.clickBMSAndGoToDashboard();
+  
+  await oneloginPage.clickBMSAndGoToDashboard();
+  await oneloginPage.verifyLoaded();
 }
